@@ -31,7 +31,7 @@ export default function RegisterForm() {
       });
       if (error) throw new Error(error.message);
       toast.success("Account created");
-      router.replace("/");
+      router.replace("/dashboard");
       router.refresh();
     } catch (error) {
       toast.error(error.message || "Registration failed");

@@ -13,7 +13,7 @@ export default function GoogleButton() {
     try {
       const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/",
+        callbackURL: "/dashboard",
         errorCallbackURL: "/login",
       });
       if (error) throw new Error(error.message);

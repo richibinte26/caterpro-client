@@ -8,7 +8,7 @@ const courses = ["Appetizers", "Main courses", "Desserts", "Beverages"];
 
 async function GuestOnly({ children }) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (session) redirect("/");
+  if (session) redirect("/dashboard");
   return children;
 }
 

@@ -19,7 +19,7 @@ export default function LoginForm() {
       const { error } = await authClient.signIn.email({ email: email.trim(), password });
       if (error) throw new Error(error.message);
       toast.success("Logged in");
-      router.replace("/");
+      router.replace("/dashboard");
       router.refresh();
     } catch (error) {
       toast.error(error.message || "Login failed");
