@@ -3,8 +3,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
-import AuthStatus from "./AuthStatus";
-import Logo from "./Logo";
 
 export default function AccountSummary({ title }) {
   const [message, setMessage] = useState("Loading your account…");
@@ -19,11 +17,9 @@ export default function AccountSummary({ title }) {
   }, []);
 
   return (
-    <main className="mx-auto max-w-3xl space-y-6 p-6">
-      <Logo />
+    <div className="space-y-4">
       <h1 className="text-3xl font-semibold text-primary">{title}</h1>
       <p>{message}</p>
-      <AuthStatus />
-    </main>
+    </div>
   );
 }
