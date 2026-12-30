@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
 import BookingActions from "./BookingActions";
 import StatusBadge from "./StatusBadge";
+import PaymentsPanel from "./PaymentsPanel";
 
 export default function BookingDetail({ role }) {
   const { id } = useParams();
@@ -66,6 +67,7 @@ export default function BookingDetail({ role }) {
           </div>
         ))}
       </dl>
+      {b.status === "COMPLETED" && <PaymentsPanel role={role} bookingId={b._id} />}
 
       <section className="space-y-2">
         <h2 className="text-xl">{b.packageSnapshot.name}: included menu</h2>
