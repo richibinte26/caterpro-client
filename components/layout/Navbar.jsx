@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { authClient } from "@/lib/auth-client";
+import NotificationBell from "@/components/shared/NotificationBell";
 
 const links = [["Home", "/"], ["Catering Services", "/packages"], ["About Us", "/about"], ["Contact", "/contact"]];
 
@@ -51,6 +52,7 @@ export default function Navbar() {
               <Link href="/register" className={buttonVariants()}>Register</Link>
             </>
           )}
+          {user && <NotificationBell />}
           {user && (
             <DropdownMenu>
               <DropdownMenuTrigger className="rounded-full focus-visible:ring-2 focus-visible:ring-ring" aria-label="Account menu">

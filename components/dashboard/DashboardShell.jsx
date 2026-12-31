@@ -9,6 +9,7 @@ import Logo from "@/components/shared/Logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import NotificationBell from "@/components/shared/NotificationBell";
 
 const menus = {
   CUSTOMER: ["customer", [["Overview", ""], ["Explore packages", "/packages"], ["My bookings", "/bookings"], ["Payment history", "/payments"], ["Profile", "/profile"]]],
@@ -65,6 +66,7 @@ export default function DashboardShell({ role, children }) {
             {open ? <X /> : <Menu />}
           </Button>
           <div className="ml-auto flex min-w-0 items-center gap-3">
+            <NotificationBell />
             <Avatar>
               <AvatarImage src={user?.image || undefined} alt="" />
               <AvatarFallback>{user?.name?.charAt(0).toUpperCase()}</AvatarFallback>

@@ -9,6 +9,7 @@ import { api } from "@/lib/api";
 import BookingActions from "./BookingActions";
 import StatusBadge from "./StatusBadge";
 import PaymentsPanel from "./PaymentsPanel";
+import AdminControls from "./AdminControls";
 
 export default function BookingDetail({ role }) {
   const { id } = useParams();
@@ -50,14 +51,14 @@ export default function BookingDetail({ role }) {
     ["Special instructions", b.specialRequirements || "None"],
     ["Customer", `${b.customerId?.name}, ${b.customerId?.phone ?? b.customerId?.email}`],
     ["Caterer", b.managerId?.business?.name ?? b.managerId?.name],
-    ...(b.rejectionReason ? [["Rejection reason", b.rejectionReason]] : []),
+    ...(b.rejectionReason ? [["Reason", b.rejectionReason]] : []),
   ];
 
   return (
     <div className="max-w-3xl space-y-6">
       <h1 className="text-3xl font-semibold text-primary">Booking {b.bookingNumber}</h1>
       <StatusBadge booking={b} />
-      <BookingActions booking={b} role={role} onChange={reload} />
+      <BookingActions booking={b} role={role} onChange={reload} />{role === "ADMIN" && <AdminControls booking={b} onChange={reload} />}
 
       <dl className="space-y-2 rounded-xl border bg-card p-4">
         {rows.map(([label, value]) => (

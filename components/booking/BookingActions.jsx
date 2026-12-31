@@ -33,7 +33,7 @@ export default function BookingActions({ booking, role, onChange }) {
       toast.error(error.message);
     }
   }
-
+  if (role === "ADMIN") return null;
   const pending = booking.status === "PENDING";
   const next = NEXT[booking.status];
 
