@@ -16,6 +16,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${body.variable} ${display.variable}`}>
       <body className="min-h-screen antialiased">
         {children}
+        <ChatWidget />
         <Toaster theme="light" richColors position="top-center" />
       </body>
     </html>
