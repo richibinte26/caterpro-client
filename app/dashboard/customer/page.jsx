@@ -1,7 +1,5 @@
-import AccountSummary from "@/components/shared/AccountSummary";
+import Overview from "@/components/dashboard/Overview";
 
-export const metadata = { title: "Customer dashboard" };
-
-export default function CustomerPage() {
-  return <AccountSummary title="Customer dashboard" />;
+export default function Page() {
+  return <Overview role="CUSTOMER" title="Customer dashboard" />;
 }

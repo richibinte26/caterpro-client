@@ -4,6 +4,7 @@ import Categories from "@/components/home/Categories";
 import FeaturedPackages from "@/components/home/FeaturedPackages";
 import Reveal from "@/components/home/Reveal";
 import { buttonVariants } from "@/components/ui/button";
+import Testimonials from "@/components/home/Testimonials";
 
 const steps = [
   [Search, "Explore catering packages"],
@@ -53,6 +54,7 @@ export default function HomePage() {
       </Reveal>
 
       <Reveal><Categories /></Reveal>
+      <Testimonials />
 
       <Reveal>
         <section className="space-y-6">

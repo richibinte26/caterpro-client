@@ -1,7 +1,5 @@
-import AccountSummary from "@/components/shared/AccountSummary";
+import Overview from "@/components/dashboard/Overview";
 
-export const metadata = { title: "Manager dashboard" };
-
-export default function ManagerPage() {
-  return <AccountSummary title="Manager dashboard" />;
+export default function Page() {
+  return <Overview role="MANAGER" title="Manager dashboard" />;
 }

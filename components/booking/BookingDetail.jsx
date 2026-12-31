@@ -10,6 +10,7 @@ import BookingActions from "./BookingActions";
 import StatusBadge from "./StatusBadge";
 import PaymentsPanel from "./PaymentsPanel";
 import AdminControls from "./AdminControls";
+import ReviewForm from "./ReviewForm";
 
 export default function BookingDetail({ role }) {
   const { id } = useParams();
@@ -87,7 +88,7 @@ export default function BookingDetail({ role }) {
           ))}
         </ol>
       </section>
-
+      {role === "CUSTOMER" && b.status === "COMPLETED" && b.paymentStatus === "PAID" && <ReviewForm bookingId={b._id} />}
       {b.issue?.message && (
         <p className="rounded-xl bg-secondary p-4">
           Reported issue ({b.issue.isResolved ? "resolved" : "open"}): {b.issue.message}
