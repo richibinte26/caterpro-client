@@ -10,8 +10,17 @@ const homes = {
 };
 
 async function RoleRedirect() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  redirect(session ? (homes[session.user.role] ?? "/unauthorized") : "/login");
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  console.log("SESSION USER ROLE:", session?.user?.role);
+
+  redirect(
+    session
+      ? (homes[session.user.role] ?? "/unauthorized")
+      : "/login"
+  );
 }
 
 export default function DashboardPage() {

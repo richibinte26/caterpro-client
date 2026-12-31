@@ -21,9 +21,13 @@ const email = ADMIN_EMAIL.trim().toLowerCase();
 
 try {
   const existing = await db.collection("user").findOne({ email });
-  if (existing) {
-    console.log(`${email} already exists (role: ${existing.role}). Nothing changed.`);
-  } else {
+ if (existing) {
+  await db.collection("user").updateOne(
+    { email },
+    { $set: { role: "ADMIN", isActive: true } }
+  );
+  console.log(`Existing account promoted to ADMIN: ${email}`);
+} else {
     await auth.api.signUpEmail({ body: { name: ADMIN_NAME, email, password: ADMIN_PASSWORD } });
     await db.collection("user").updateOne({ email }, { $set: { role: "ADMIN", isActive: true } });
     console.log(`Admin created: ${email}`);

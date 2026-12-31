@@ -164,3 +164,9 @@
     font-family: var(--font-display), serif;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
