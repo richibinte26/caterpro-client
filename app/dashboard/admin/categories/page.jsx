@@ -6,6 +6,7 @@ import FormField from "@/components/forms/FormField";
 import ConfirmButton from "@/components/shared/ConfirmButton";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import ImageField from "@/components/forms/ImageField";
 
 export default function CategoriesPage() {
   const [items, setItems] = useState(null);
@@ -57,8 +58,7 @@ export default function CategoriesPage() {
         <form key={editing._id ?? "new"} onSubmit={save} className="max-w-lg space-y-4 rounded-xl border bg-card p-4">
           <FormField label="Name" name="name" defaultValue={editing.name} required minLength={2} maxLength={60} />
           <FormField label="Description" name="description" defaultValue={editing.description} required minLength={10} maxLength={300} />
-          <FormField label="Image URL" name="image" type="url" defaultValue={editing.image} required />
-          <div className="flex gap-3">
+          <ImageField label="Image URL" name="image" defaultValue={editing.image} required />          <div className="flex gap-3">
             <Button type="submit" disabled={saving}>{saving ? "Saving…" : "Save"}</Button>
             <Button type="button" variant="ghost" onClick={() => setEditing(null)}>Close</Button>
           </div>

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import FormField from "./FormField";
+import ImageField from "./ImageField";
 
 const businessFields = [["Business name", "name"], ["Description", "description"], ["Business phone", "phone"], ["Address", "address"], ["Business image URL", "image"]];
 
@@ -68,13 +69,15 @@ export default function ProfileForm() {
         <p>{user.email}</p>
         <FormField label="Name" name="name" defaultValue={user.name} required minLength={2} maxLength={60} />
         <FormField label="Phone" name="phone" type="tel" defaultValue={user.phone} required />
-        <FormField label="Profile image URL" name="image" type="url" defaultValue={user.image ?? ""} />
-        {user.role === "MANAGER" && (
+        <ImageField label="Profile image URL" name="image" defaultValue={user.image ?? ""} />        {user.role === "MANAGER" && (
           <>
             <h2 className="text-xl">Business</h2>
             {businessFields.map(([label, key]) => (
-              <FormField key={key} label={label} name={`business.${key}`} defaultValue={user.business?.[key] ?? ""} required={key === "name"} />
-            ))}
+              key === "image" ? (
+                <ImageField key={key} label={label} name={`business.${key}`} defaultValue={user.business?.[key] ?? ""} />
+              ) : (
+                <FormField key={key} label={label} name={`business.${key}`} defaultValue={user.business?.[key] ?? ""} required={key === "name"} />
+              )            ))}
           </>
         )}
         <Button type="submit" disabled={saving}>{saving ? "Saving…" : "Save profile"}</Button>

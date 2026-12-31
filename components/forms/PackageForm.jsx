@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
 import { FOOD_CATEGORIES, packageSchema, toLines } from "@/lib/package-schema";
 import FormField from "./FormField";
+import UploadButton from "./UploadButton";
 
 const emptyItem = { name: "", description: "", foodCategory: "Main Course", image: "" };
 const selectClass = "h-9 w-full rounded-md border border-input bg-card px-3";
@@ -31,8 +32,7 @@ export default function PackageForm({ pkg, categories, onSaved, onClose }) {
   const options = [...categories];
   if (pkg?.categoryId && !options.some((c) => c._id === pkg.categoryId._id)) options.push(pkg.categoryId);
 
-  const { register, control, handleSubmit, formState: { errors, isSubmitting } } = useForm({
-    resolver: zodResolver(packageSchema),
+  const { register, control, handleSubmit, setValue, getValues, formState: { errors, isSubmitting } } = useForm({    resolver: zodResolver(packageSchema),
     defaultValues: {
       name: pkg?.name ?? "",
       description: pkg?.description ?? "",
@@ -74,7 +74,17 @@ export default function PackageForm({ pkg, categories, onSaved, onClose }) {
         <ErrorText message={errors.categoryId?.message} />
       </div>
 
-      <Area label="Image URLs (one per line)" {...register("imagesText")} error={errors.imagesText?.message} />
+      <Area label="Image URLs (one per line)"
+       {...register("imagesText")} error={errors.imagesText?.message} />
+       <UploadButton
+  onUpload={(url) =>
+    setValue(
+      "imagesText",
+      [...toLines(getValues("imagesText")), url].join("\n"),
+      { shouldValidate: true }
+    )
+  }
+/>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Price per person (BDT)" type="number" {...register("pricePerPerson")} error={errors.pricePerPerson?.message} />
@@ -96,6 +106,7 @@ export default function PackageForm({ pkg, categories, onSaved, onClose }) {
               {FOOD_CATEGORIES.map((c) => <option key={c}>{c}</option>)}
             </select>
             <FormField label="Image URL (optional)" {...register(`menuItems.${index}.image`)} error={itemErrors?.image?.message} />
+            <UploadButton onUpload={(url) => setValue(`menuItems.${index}.image`, url, { shouldValidate: true })} />
             <Button type="button" variant="ghost" onClick={() => remove(index)}>Remove item</Button>
           </fieldset>
         );
